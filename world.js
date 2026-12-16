@@ -10,7 +10,8 @@
   const name = document.getElementById('depth-name');
   const bar = document.getElementById('depth-fill');
   let W, V, H, surface, shale, deep, bottom, anchor, queued = false;
-  let seed = 271828, clouds = [];
+  let seed = 271828, clouds = [], bees = [], bats = [], glints = [];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const rng = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
   const rand = (a,b) => a + rng()*(b-a);
   const pick = a => a[Math.floor(rng()*a.length)];
@@ -48,11 +49,99 @@
       for(let j=0;j<8;j++)rect(x+rand(-r+s,r-s),yy+rand(0,s*1.4),s*.55,s*.55,pick(colors));
     }
   }
+  // Hand-authored tiny sprites and voxel shapes, independent of any game's assets.
+  function sprite(x,y,rows,palette,s=1,ctx=g,flip=false){
+    rows.forEach((row,j)=>[...row].forEach((id,i)=>{
+      if(palette[id])rect(x+(flip?row.length-1-i:i)*s,y+j*s,s,s,palette[id],ctx);
+    }));
+  }
+  function voxel(x,y,s,top,front,side){
+    const d=Math.max(2,Math.round(s*.27));
+    poly([[x,y],[x+d,y-d],[x+s+d,y-d],[x+s,y]],top);
+    rect(x,y,s,s,front);
+    poly([[x+s,y],[x+s+d,y-d],[x+s+d,y+s-d],[x+s,y+s]],side);
+    rect(x+1,y+1,s-2,1,top);
+  }
+  function oak(x,y,s){
+    const tx=x-2*s, trunk=s*5;
+    rect(tx,y-20*s,trunk,20*s,'#68472c');
+    rect(tx+1,y-20*s,s*1.2,20*s,'#a77942');
+    rect(tx+3*s,y-20*s,s,20*s,'#48341f');
+    rect(x-9*s,y-17*s,9*s,3*s,'#875e36');
+    rect(x+2*s,y-20*s,9*s,3*s,'#77502d');
+    const foliage=[
+      [-12,-27,9,9],[-7,-32,12,12],[3,-29,10,11],[-9,-23,22,7],[-13,-23,6,5],[10,-24,6,6]
+    ];
+    for(const [a,b,w,h] of foliage){
+      rect(x+a*s,y+b*s,w*s,h*s,'#264f30');
+      rect(x+(a+1)*s,y+(b+1)*s,(w-1)*s,(h-2)*s,'#488337');
+      for(let j=0;j<12;j++){
+        const xx=x+(a+rand(1,w-1))*s, yy=y+(b+rand(1,h-2))*s;
+        rect(xx,yy,s*rand(.8,2),s,pick(['#679e42','#78a950','#356b34','#3c7435']));
+      }
+      rect(x+(a+1)*s,y+(b+.2)*s,(w-2)*s,s,'#8eb653');
+    }
+    rect(x-6*s,y-17*s,5*s,2*s,'#334f2b');
+    for(let j=0;j<4;j++)rect(tx+j*s,y-(j%2+1)*s,s,s,'#6e482b');
+  }
+  function hive(x,y,s=1){
+    sprite(x,y,[
+      '..oooooo..','.oyyyyyyo.','oyyyyyyyyo','oaaaaaaaao','oyyyyyyyyo','oabbbaaaao','oybdbbyyyo','.oaaaaaao.','..oooooo..'
+    ],{o:'#6b4426',y:'#edb840',a:'#c98936',b:'#79522f',d:'#251d1b'},s);
+    rect(x+2*s,y+s,5*s,s,'#f8d575');
+  }
+  function bee(x,y,s=1,flap=0,flip=false,ctx=view){
+    sprite(x,y,flap?[
+      '...ww....','..whhw...','.ww......','oyykyyko.','oyykyykoe','.yykyyko.','...o.....'
+    ]:[
+      '..ww.ww..','..wh.wh..','...ww....','oyykyyko.','oyykyykoe','.yykyyko.','...o.....'
+    ],{w:'#c6edf1',h:'#f4f3cf',o:'#674523',y:'#ffca48',k:'#664720',e:'#272027'},s,ctx,flip);
+  }
+  function mushroom(x,y,s=1,color='#ad6542'){
+    rect(x-s,y-3*s,2*s,3*s,'#e3ccaa');
+    rect(x-3*s,y-5*s,6*s,2*s,color);rect(x-2*s,y-6*s,4*s,s,color);
+    rect(x-2*s,y-5*s,s,s,'#f6d8b1');rect(x+s,y-6*s,s,s,'#f6d8b1');
+  }
+  function skeleton(x,y,s=1,flip=false,pose=0){
+    const colors={o:'#555b57',b:'#d4cdb6',h:'#f2e8d0',m:'#9b9e8c',d:'#1b2023'};
+    const rows=[
+      '..oooooo..','..ohhhho..','..ohdhdo..','..obbbbo..','...obbo...','...oddo...',
+      '..obbbbo..','.obobobo..','.obobobob.','.obbbbob..','...obbo...','...ombo...',
+      '..ob..bo..','..ob..bo..','..ob..bo..','.obb..bbo.'
+    ];
+    sprite(x,y-rows.length*s,rows,colors,s,g,flip);
+    // Asymmetric cap of a broken helmet or a little lantern grip.
+    if(pose){rect(x-2*s,y-9*s,2*s,4*s,'#886039');rect(x-3*s,y-11*s,4*s,3*s,'#c78f4c');rect(x-2*s,y-10*s,2*s,s,'#ffda8b');}
+  }
+  function bonePile(x,y,s=1){
+    sprite(x,y-5*s,['....bbb....','...bdddb...','bbb.bmb.bbb','.mbbbmbbbm.','..b.....b..'],{b:'#c6c7b5',m:'#8d9484',d:'#33373b'},s);
+  }
+  function gem(x,y,s=1,ctx=g){
+    sprite(x,y,['..hhh...','.hhllh..','hhlmmmh.','hllmmddh','.llmddd.','..lddd..','...dd...'],{h:'#d2fdf5',l:'#82e6d7',m:'#3bbcbf',d:'#22858f'},s,ctx);
+  }
+  function diamondVein(x,y,s=1){
+    const b=10*s;voxel(x-2*s,y-2*s,b,'#727e7e','#454e53','#303a43');
+    gem(x-s,y+1*s,s*.8);gem(x+4*s,y+5*s,s*.5);
+    rect(x+1*s,y+8*s,2*s,s,'#3faeb6');
+  }
+  function chest(x,y,s=1){
+    rect(x,y-6*s,12*s,6*s,'#513522');rect(x+s,y-7*s,10*s,2*s,'#c18b45');
+    rect(x+s,y-5*s,10*s,4*s,'#a16d37');rect(x+s,y-4*s,10*s,s,'#6a4b2c');
+    rect(x+5*s,y-5*s,2*s,3*s,'#e5c481');rect(x+6*s,y-4*s,s,s,'#604e41');
+    rect(x,y-1*s,12*s,s,'#3a2c24');
+  }
+  function web(x,y,s=1){
+    sprite(x,y,['w.......w','.w..w..w.','..w.w.w..','...www...','wwwwwwwww','...www...','..w.w.w..','.w..w..w.','w.......w'],{w:'#87918c'},s);
+  }
+  function bat(x,y,s=1,flap=0,ctx=view){
+    sprite(x,y,flap?['w........w','ww..bb..ww','.wbbbbbww.','..bbebbb..','...bbbb...']:['..........','ww..bb..ww','.wbbbbbww.','..bbebbb..','...bbbb...'],{w:'#47404e',b:'#746075',e:'#f1ae81'},s,ctx);
+  }
+
   function grassland(){
     // Distant terraces, pine forest, foreground sod and tiny wildflowers.
-    terracedRidge(surface-V*.27,V*.13,7,'#739890',1.0);
-    terracedRidge(surface-V*.16,V*.09,6,'#4c7c72',2.5);
-    terracedRidge(surface-V*.085,V*.055,4,'#326452',-.7);
+    terracedRidge(surface-V*.27,V*.13,7,'#82afa6',1.0);
+    terracedRidge(surface-V*.16,V*.09,6,'#538d78',2.5);
+    terracedRidge(surface-V*.085,V*.055,4,'#39754e',-.7);
     for(let x=5;x<W;x+=rand(10,19)){
       const y=surface-V*.09+Math.sin(x/W*7-.7)*V*.05;
       tree(x,y,rand(.75,1.25),true);
@@ -63,13 +152,32 @@
     const turf=p.map(([x,y])=>[x,y+5]);fillProfile(p,'#426e3a',surface+14);fillProfile(turf,'#785436',surface+18);
     for(let x=0;x<W;x+=3){
       const y=groundAt(x);
-      rect(x,y-2,3,3,pick(['#83ac57','#65984a','#91b661','#5d8840']));
+      rect(x,y-2,3,3,pick(['#8dbf4b','#6eac3e','#aad462','#5b9339']));
       if(rng()<.28){rect(x,y-5,1,4,'#497b3b');rect(x-1,y-6,2,2,pick(['#e5bd65','#e9d4a1','#f0b8a6']));}
     }
     for(let x=16;x<W;x+=rand(31,49)){
       if(x>W*.38&&x<W*.60&&rng()<.8)continue;
       tree(x,groundAt(x)-1,rand(1.6,2.5),rng()<.5);
     }
+    // Two distinctive foreground oaks, with a hive and the small life around it.
+    for (const fraction of [0.115,.89]) {
+      const x=W*fraction, y=groundAt(x)-1, s=W<180?1.0:1.65;
+      oak(x,y,s);
+      const hx=x+(fraction<.5?5:-12)*s, hy=y-17*s;
+      hive(hx,hy,s*.85);
+      for(let j=0;j<3;j++)bees.push({x:hx+(j-1)*8*s,y:hy+4*s+j*4*s,s:s*.64,phase:fraction*4+j*2.09});
+      for(let j=0;j<6;j++){
+        const xx=x+(j-2.5)*6*s, yy=groundAt(xx)-1;
+        rect(xx,yy-5*s,s,5*s,'#39633a');rect(xx-s,yy-5*s,s*3,s,pick(['#f8d053','#f1a3a1','#f6f1dc']));
+      }
+      mushroom(x-13*s,y,s*.75,'#b76b4a');mushroom(x+11*s,y,s*.6,'#d9ba7b');
+    }
+    // Tiny grazing animal, campsite and lantern, using original sprite silhouettes.
+    const ax=W*.19, ay=groundAt(ax)-1;
+    sprite(ax,ay-9,['..ccccc...','.chhhhcc..','chhhhhhcc.','chhhhhhbb.','.ccccbbee.','..b..b....','..b..b....'],{c:'#b6b8a2',h:'#f6ebcc',b:'#756a53',e:'#342d27'},1.25);
+    const fx=W*.81, fy=groundAt(fx)-1;
+    rect(fx-4,fy-2,9,2,'#805330');rect(fx-3,fy-4,7,2,'#523b29');
+    sprite(fx-3,fy-10,['...y...','..yy...','.oyo.o.','.oyyoo.','ooyyooo','.ooooo.'],{y:'#ffe19b',o:'#e9843c'},1);
     // Stream and reeds, drawn in stepped horizontal pixel ribbons.
     const xx=W*.71, yy=groundAt(xx);
     poly([[xx-23,yy-2],[xx+12,yy-2],[xx+25,yy+7],[xx+10,yy+13],[xx-25,yy+10]],'#285d79');
@@ -81,6 +189,8 @@
       if(rng()>rate)continue;
       rect(x,y,step,step,pick(palette));
       if(rng()<.66)rect(x+1,y+1,rand(1,step-1),1,pick(palette));
+      if(rng()<.52){rect(x,y+step-1,step,1,'rgba(18,21,23,.13)');rect(x+step-1,y,1,step,'rgba(18,21,23,.09)');}
+      if(rng()<.3)rect(x+2,y+2,Math.max(1,step*.4),2,'rgba(240,220,180,.09)');
     }
   }
   function band(y,amount,color,phase){
@@ -152,6 +262,13 @@
         const xx=rand(0,W),mid=y+Math.sin(xx/W*8+phase)*V*.07+Math.sin(xx/W*21+phase)*V*.018;
         crystals(xx,mid+V*.12,kind==='deep'?'#4e8f9b':'#2a8189',kind==='deep'?'#a6e3db':'#7fcfbc',rand(.6,1.6));
       }
+      if(kind==='water'){
+        // A stepped waterfall feeds the flooded side chamber.
+        const wx=W*.09,midY=y+Math.sin(wx/W*8+phase)*V*.07+Math.sin(wx/W*21+phase)*V*.018;
+        const y0=midY-V*.19+3, h=V*.31;
+        rect(wx,y0,8,h,'#326f91');rect(wx+1,y0,3,h,'#67b1bf');rect(wx+2,y0+5,1,h-5,'#b4e0d7');
+        for(let k=0;k<7;k++)rect(wx+rand(-5,15),y0+h+rand(-2,3),rand(2,5),1,'#97d6d1');
+      }
       const hot=kind==='deep';
       const xx=W*.08, ww=W*.23, yy=y+V*.052;
       const water=hot?'#a64124':'#25617b',highlight=hot?'#ffbf55':'#7dd0cf',mid=hot?'#e46d2a':'#398eab';
@@ -166,7 +283,33 @@
         for(let j=0;j<6;j++){const px=xx+rand(5,ww*.9),py=yy-rand(6,35);rect(px,py,1,2,pick(['#e77d36','#ffd97a','#a95536']));}
       }
     }
+    // Side-wall details remain visible beside the portfolio panels.
+    for (const fraction of [.085,.91]) {
+      const x=W*fraction, midY=y+Math.sin(x/W*8+phase)*V*.07+Math.sin(x/W*21+phase)*V*.018;
+      const ceiling=midY-V*(kind==='deep'?.13:.19), floor=midY+V*(kind==='deep'?.13:.19)-6;
+      const s=W<180?1:1.35;
+      if(kind==='mine'){
+        web(x-6*s,ceiling+11,s*.85);
+        chest(x-3*s,y+V*.065+10,s);
+        if(fraction>.5)skeleton(x-9*s,y+V*.065+10,s,true,1);
+      } else {
+        skeleton(x-4*s,floor,s,fraction>.5,kind==='deep');
+        bonePile(x+8*s,floor,s*.7);
+        mushroom(x-11*s,floor,s*.75,kind==='deep'?'#7b71aa':'#497d91');
+        mushroom(x-17*s,floor,s*.5,'#709ba5');
+        web(x-5*s,ceiling+9,s*.75);
+        bats.push({x:x-12*s,y:ceiling+18,s:s*.8,phase:fraction*7+phase});
+        if(fraction>.5)chest(x+9*s,floor,s*.8);
+      }
+      // Cyan diamond seams built into the stone just outside each cave.
+      glints.push({x:x+6*s,y:floor+13*s,phase:fraction*5+phase,s});
+    }
     g.restore();
+    for(const fraction of [.085,.91]){
+      const x=W*fraction, midY=y+Math.sin(x/W*8+phase)*V*.07+Math.sin(x/W*21+phase)*V*.018;
+      const floor=midY+V*(kind==='deep'?.13:.19)-6, s=W<180?1:1.3;
+      diamondVein(x-9*s,floor+11*s,s);diamondVein(x+7*s,floor+17*s,s*.75);
+    }
   }
   function cloud(x,y,s,ctx=view){
     const layers=[[-12,5,56,9],[-3,-1,44,13],[6,-9,29,17],[14,-15,15,12],[32,1,17,10]];
@@ -175,7 +318,7 @@
     rect(x+7*s,y-11*s,20*s,3*s,'#f1eee0',ctx);rect(x-8*s,y+1*s,17*s,3*s,'#e4e8e3',ctx);
   }
   function build(){
-    seed=271828;
+    seed=271828;bees=[];bats=[];glints=[];
     const scale=innerWidth<600?2.5:3;
     W=Math.ceil(innerWidth/scale); V=Math.ceil(innerHeight/scale);
     H=Math.ceil(V*5.5);
@@ -183,7 +326,7 @@
     g.imageSmoothingEnabled=false;view.imageSmoothingEnabled=false;
     surface=Math.round(V*1.04);shale=Math.round(V*1.60);deep=Math.round(V*3.16);bottom=Math.round(V*4.54);
     // Sky painted in crisp bands; streaks and sun have the same pixel grid.
-    const sky=['#315b7c','#37698d','#437c9f','#5592ad','#74a7b6','#8db9bd','#b1ccc5'];
+    const sky=['#397cac','#438ab8','#509bc4','#69afd0','#80c0cf','#9dced1','#c0dcd3'];
     for(let i=0;i<sky.length;i++)rect(0,i*surface/sky.length,W,surface/sky.length+1,sky[i]);
     const sx=W*.78,sy=V*.18,sun=Math.max(14,V*.075);
     rect(sx-sun/2,sy-sun/2,sun,sun,'#bfcfbb');rect(sx-sun*.36,sy-sun*.36,sun*.72,sun*.72,'#f7e4ae');
@@ -195,8 +338,8 @@
     band(shale+V*.32,9,'#40494a',2.2);
     band(deep,13,'#373a41',.5);
     band(bottom,10,'#22252d',4.5);
-    textures(surface+22,shale-12,['#71543c','#654a37','#7e5d42','#5a432f','#8a6348'],8,.83);
-    textures(shale+12,deep-14,['#4e5553','#414847','#535958','#3b4446','#616460'],9,.77);
+    textures(surface+22,shale-12,['#785437','#68482f','#926740','#5a402b','#a47447'],8,.83);
+    textures(shale+12,deep-14,['#555d5c','#464f50','#646a65','#3b4446','#747870'],9,.77);
     textures(deep+13,bottom-10,['#373b44','#41424a','#2d333c','#44434e','#34383f'],8,.87);
     textures(bottom+14,H,['#242831','#373a43','#171b24','#42434b','#2c3039'],7,.96);
     // Scattered pebbles, roots, ore clusters and faults.
@@ -224,6 +367,21 @@
       rect(x,y,rand(3,9),2,pick(['#55525b','#171b23','#44424a']));
       if(i%22===0){rect(x,y,2,rand(3,9),'#a44d37');rect(x+2,y+4,4,1,'#db8a4b');}
     }
+    // Hidden geode pockets in the deepest bedrock, with a chunky stepped outline
+    // and shards arranged around the perimeter rather than a copied game texture.
+    for(const fraction of [.09,.91]){
+      const x=W*fraction, yy=H-V*.52, r=Math.min(24,W*.055);
+      const pts=[[-.45,-1],[.45,-1],[1,-.45],[1,.45],[.45,1],[-.45,1],[-1,.45],[-1,-.45]];
+      poly(pts.map(([a,b])=>[x+a*r,yy+b*r]),'#67606a');
+      poly(pts.map(([a,b])=>[x+a*r*.82,yy+b*r*.82]),'#594869');
+      poly(pts.map(([a,b])=>[x+a*r*.57,yy+b*r*.57]),'#252333');
+      for(let j=0;j<7;j++){
+        const ang=j*Math.PI*2/7;const gx=x+Math.cos(ang)*r*.64,gy=yy+Math.sin(ang)*r*.64;
+        crystals(gx-3,gy,'#a487cb','#e4c5f7',.55);
+      }
+      gem(x-3,yy-1,.65);
+      for(let j=0;j<4;j++)rect(x-r-6-j*2,yy+r*.8+j*2,3,2,'#a76847');
+    }
     rect(0,H-8,W,8,'#11151c');rect(0,H-10,W,2,'#343740');
     refreshAnchors();draw();
   }
@@ -246,6 +404,22 @@
       for(const c of clouds)cloud(c.x+camera*.025,c.y-camera*.72,c.s);
       view.restore();
     }
+    // Independent living details, animated only while their depth is visible.
+    const time=motion.matches?0:(typeof performance==='undefined'?0:performance.now())/1000;
+    for(const b of bees){
+      const yy=b.y-camera+Math.sin(time*2.2+b.phase)*4;
+      if(yy>-20&&yy<V+20)bee(b.x+Math.sin(time*1.2+b.phase)*8,yy,b.s,Math.floor(time*9+b.phase)%2,Math.cos(time*1.2+b.phase)<0);
+    }
+    for(const b of bats){
+      const yy=b.y-camera+Math.sin(time*1.6+b.phase)*5;
+      if(yy>-20&&yy<V+20)bat(b.x+Math.cos(time*.85+b.phase)*10,yy,b.s,Math.floor(time*6+b.phase)%2);
+    }
+    if(!motion.matches)for(const a of glints){
+      const yy=a.y-camera;
+      if(yy>0&&yy<V&&Math.sin(time*1.8+a.phase)>.82){
+        rect(a.x,yy-1,1,3,'#e5fffa',view);rect(a.x-1,yy,3,1,'#e5fffa',view);
+      }
+    }
     // Gentle vignette preserves depth without hiding the illustrated scenery.
     const shade=view.createLinearGradient(0,0,0,V);shade.addColorStop(0,'rgba(9,16,25,.15)');shade.addColorStop(.55,'rgba(9,16,25,.04)');shade.addColorStop(1,'rgba(9,16,25,.24)');view.fillStyle=shade;view.fillRect(0,0,W,V);
     const level=camera/V;const labels=level<.52?'Clouds':level<1.12?'Surface':level<1.8?'Earth':level<3.05?'Mines':level<4.08?'Deep caverns':'Bedrock';
@@ -255,4 +429,6 @@
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',build,{passive:true});
   addEventListener('load',()=>{refreshAnchors();draw();});
   build();
+  // Low-rate ambient animation avoids a full-speed canvas loop and pauses in hidden tabs.
+  if(typeof setInterval==='function')setInterval(()=>{if(!document.hidden&&!motion.matches)schedule();},125);
 })();

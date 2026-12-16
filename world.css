@@ -102,3 +102,10 @@ footer { background:#0f1820d9; color:#c0c8cb; }
 .project-link { padding:.6rem .9rem; font-size:.85rem; }
 @media(min-width:769px) and (max-width:960px){ .nav-links{gap:1.25rem;} }
 @media(max-width:768px){ .project-card{padding:1.15rem;} .project-heading{align-items:flex-start;} }
+
+.claims-project { margin-top:1rem; }
+.project-outcomes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin:1rem 0; }
+.project-outcomes>div { min-width:0; padding:1rem .75rem; background:#14232b; border:1px solid #b2c8b52b; border-radius:9px; }
+.project-outcomes strong { display:block; color:#f5d99b; font-size:clamp(1rem,2.2vw,1.45rem); line-height:1.2; margin-bottom:.35rem; }
+.project-outcomes span { display:block; color:#c6d1d4; font-size:.78rem; line-height:1.25; }
+@media(max-width:450px){.project-outcomes{gap:.35rem;}.project-outcomes>div{padding:.65rem .45rem;}.project-outcomes strong{font-size:1rem;}.project-outcomes span{font-size:.72rem;}}

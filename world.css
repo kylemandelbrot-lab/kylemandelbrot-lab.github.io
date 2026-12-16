@@ -64,3 +64,30 @@ footer { background:#0f1820d9; color:#c0c8cb; }
   html { scroll-behavior:auto; }
   *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
 }
+
+/* Draft 3: a slimmer reading column opens up the scenery on both sides. */
+@media(min-width:769px) {
+  section { max-width:910px; }
+  #hero { max-width:1050px; padding-left:2.5rem; padding-right:2.5rem; }
+  .hero-content { gap:2.2rem; padding:2.25rem; }
+  .hero-name { font-size:clamp(2.9rem,5.4vw,4.6rem); }
+  .hero-photo { width:220px; height:285px; }
+  #about,#education,#experience,#skills,#contact {
+    width:min(910px,calc(100% - 6rem)); margin-left:auto; margin-right:auto;
+    padding:2.5rem 2.65rem; background:rgba(14,25,31,.84);
+  }
+  #about .about-grid { gap:2.1rem; }
+  #skills .skills-layout { gap:2rem; }
+  .contact-links { gap:.75rem; }
+  .contact-link { padding:.85rem 1.1rem; }
+}
+@media (min-width:769px) and (max-width:960px) {
+  .hero-photo { width:180px; height:230px; }
+  #hero { padding-left:1.5rem; padding-right:1.5rem; }
+  .hero-content { padding:1.65rem; gap:1.4rem; }
+  .hero-name { font-size:clamp(2.7rem,5.5vw,4rem); }
+  #about,#education,#experience,#skills,#contact { width:calc(100% - 4rem); padding:2rem; }
+}
+@media(max-width:768px) {
+  #about,#education,#experience,#skills,#contact { margin-left:5vw; margin-right:5vw; }
+}

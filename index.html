@@ -595,6 +595,7 @@
     <li><a href="#education">Education</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -614,7 +615,7 @@
         Kyle <span>Mandelbrot</span>
       </h1>
       <p class="hero-subtitle">
-        Economics student at <strong>UC Davis</strong> with international experience in strategy, data analysis, and financial operations, built for roles at the intersection of <strong>business and analytics</strong>.
+        <strong>UC Davis</strong> Economics student with a Statistics minor and experience in <strong>financial analysis, international consulting, business strategy, and entrepreneurship</strong>.
       </p>
       <div class="hero-ctas">
         <a href="mailto:kylemandelbrot@gmail.com" class="btn-primary">&#x2709; Get in Touch</a>
@@ -726,7 +727,7 @@
         <ul class="exp-bullets">
           <li>Developed a <strong>tailored pricing strategy</strong> for an early-stage optical health tech startup, evaluating the feasibility of a SaaS-based model.</li>
           <li>Conducted comprehensive <strong>competitor and market analysis</strong>, recommending a hybrid SaaS + CAPEX model to balance scalability and cost-efficiency.</li>
-          <li>Delivered a strategy report <strong>adopted by the company</strong> in its market-entry pilot; the company subsequently <strong>raised &euro;1.1M</strong> (July 2026).</li>
+          <li>Delivered a strategy report <strong>adopted by the company</strong> in its market-entry pilot; the company subsequently raised <strong class="impact-number">&euro;1.1M</strong> (July 2026).</li>
         </ul>
       </div>
     </div>
@@ -740,9 +741,9 @@
         </div>
         <div class="exp-company">UC Davis &nbsp;·&nbsp; Davis, CA</div>
         <ul class="exp-bullets">
-          <li>Identified <strong>discrepancies exceeding $100,000</strong> in chapter accounts through a review of financial records; escalated to local authorities and implemented new spending and reimbursement controls.</li>
-          <li>Lead an <strong>8-member executive team</strong> coordinating chapter operations, strategic planning, financial accountability, and member engagement.</li>
-          <li>Direct executive board financial oversight, coordinating with the treasurer to produce monthly financial reports and maintain compliance with national fraternity accounting standards.</li>
+          <li>Identified <strong class="impact-number">$100,000+</strong> in account discrepancies through a review of chapter financial records and introduced stronger spending and reimbursement controls.</li>
+          <li>Lead an <strong class="impact-number">8-member</strong> executive team overseeing chapter operations, strategic planning, financial accountability, and member engagement.</li>
+          <li>Oversee monthly financial reporting and accounting compliance in partnership with the chapter treasurer.</li>
         </ul>
       </div>
     </div>
@@ -756,8 +757,8 @@
         </div>
         <div class="exp-company">UC Davis &nbsp;·&nbsp; Davis, CA</div>
         <ul class="exp-bullets">
-          <li>Built and managed the annual budget across design, manufacturing, and competition logistics, tracking budget-vs-actual spending and <strong>reducing excess spend by 8%</strong>.</li>
-          <li>Coordinated sponsorship and fundraising initiatives, securing financial partnerships and in-kind donations that <strong>increased total club funding by 24% YoY</strong>.</li>
+          <li>Built and managed the annual budget across design, manufacturing, and competition logistics, tracking budget versus actual spending and reducing excess spend by <strong class="impact-number">8%</strong>.</li>
+          <li>Secured financial partnerships and in-kind donations through sponsorship and fundraising initiatives, increasing total club funding by <strong class="impact-number">24% year over year</strong>.</li>
           <li>Implemented cost-tracking and procurement systems to monitor expenditures, streamline sponsorship payments, file grants, and ensure financial compliance with the university.</li>
         </ul>
       </div>
@@ -839,6 +840,26 @@
   </div>
 </section>
 
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="section-divider"></div>
+  <article class="project-card">
+    <div class="project-heading">
+      <div>
+        <h3>Knot</h3>
+        <p class="project-role">Co-Founder · Product Development</p>
+      </div>
+      <a class="btn-secondary project-link" href="https://knot.build" target="_blank" rel="noopener noreferrer">Visit Knot ↗</a>
+    </div>
+    <p>Co-building a multiplayer AI workspace that enables students and teams to collaborate with AI in shared environments.</p>
+    <ul class="exp-bullets">
+      <li>Contributing to product design, student workspace prototyping, and development planning.</li>
+      <li>Exploring how collaborative AI can improve the way people learn and work together.</li>
+    </ul>
+  </article>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-label">Let's Connect</div>
@@ -868,17 +889,18 @@
 <script>
 // ── TYPEWRITER ──
 const TW_PHRASES = [
-  'Economics & Stats Student',
+  'Economics & Statistics Student',
+  'Entrepreneur',
+  'Financial Markets Enthusiast',
   'Data Analyst',
-  'Finance Enthusiast',
-  'Avid Learner',
-  'Problem Solver',
-  'Hard Worker',
+  'Startup Co-Founder',
 ];
 const twEl = document.getElementById('tw-text');
+const twPrefix = document.querySelector('.tw-prefix');
 let twPhrase = 0, twChar = 0, twDeleting = false;
 function typewrite() {
   const phrase = TW_PHRASES[twPhrase];
+  twPrefix.textContent = /^[AEIOU]/i.test(phrase) ? "I'm an" : "I'm a";
   if (!twDeleting) {
     twEl.textContent = phrase.slice(0, ++twChar);
     if (twChar === phrase.length) { setTimeout(() => { twDeleting = true; typewrite(); }, 1800); return; }
@@ -889,7 +911,7 @@ function typewrite() {
     setTimeout(typewrite, 38);
   }
 }
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) twEl.textContent = TW_PHRASES[0]; else typewrite();
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { twPrefix.textContent = "I'm an"; twEl.textContent = TW_PHRASES[0]; } else typewrite();
 
 </script>
 

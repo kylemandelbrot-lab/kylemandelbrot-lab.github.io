@@ -1,497 +1,98 @@
-%PDF-1.3
-%âãÏÓ
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/PageMode /UseNone
-/Pages 2 0 R
-/Type /Catalog
+/F1 2 0 R /F2 3 0 R
 >>
 endobj
 2 0 obj
 <<
-/Count 1
-/Kids [ 3 0 R ]
-/Type /Pages
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
 >>
 endobj
 3 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R ]
-/Contents 7 0 R
-/MediaBox [ 0 0 612 792 ]
-/Parent 2 0 R
-/Resources <<
-/Font 8 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
 >>
 endobj
 4 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (mailto\072kylemandelbrot\100gmail\056com)
->>
-/Border [ 0 0 0 ]
-/Rect [ 142.9515 723.8 260.286 735.2 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (mailto:kylemandelbrot@gmail.com)
+>> /Border [ 0 0 0 ] /Rect [ 142.9515 723.7 260.286 735.2 ] /Subtype /Link /Type /Annot
 >>
 endobj
 5 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057kylemandelbrot\056com)
->>
-/Border [ 0 0 0 ]
-/Rect [ 413.084 723.8 498.0805 735.2 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://kylemandelbrot.com)
+>> /Border [ 0 0 0 ] /Rect [ 413.084 723.7 498.0805 735.2 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057knot\056build)
->>
-/Border [ 0 0 0 ]
-/Rect [ 332.6622 179.64 374.0193 190.8 ]
-/Subtype /Link
-/Type /Annot
+/S /URI /Type /Action /URI (https://knot.build)
+>> /Border [ 0 0 0 ] /Rect [ 132.7435 167.7 175.8794 179.4 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
-/Length 9305
->>
-stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-1 0 0 1 42 735.2 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 4 Tm /F2 18 Tf 22 TL 173.505 0 Td (KYLE MANDELBROT) Tj T* -173.505 0 Td ET
-Q
-Q
-q
-1 0 0 1 42 723.2 cm
-q
-.101961 .337255 .858824 RG
-n 100.9515 1.3125 m 218.286 1.3125 l S
-n 371.084 1.3125 m 456.0805 1.3125 l S
-BT 1 0 0 1 0 2.5 Tm 71.9195 0 Td 12 TL /F1 9.5 Tf 0 0 0 rg (Email: ) Tj .101961 .337255 .858824 rg (kylemandelbrot@gmail.com) Tj 0 0 0 rg ( | Phone: \(415\) 858-4022 | Website: ) Tj .101961 .337255 .858824 rg (kylemandelbrot.com) Tj T* -71.9195 0 Td ET
-Q
-Q
-q
-1 0 0 1 42 704.2 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 11.5 Tf 14 TL (Summary) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 702.5 cm
-q
-.7 w
-1 J
-0 0 0 RG
-n 0 0 m 528 0 l S
-Q
-Q
-q
-1 0 0 1 42 654.7 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 35.5 Tm /F1 9.3 Tf 11.2 TL (UC Davis Economics student with a Statistics minor and hands-on experience in pricing strategy, budgeting, and financial) Tj T* (oversight. Developed a pricing strategy that a health tech startup adopted for its market-entry pilot and, as Theta Chi President,) Tj T* (uncovered more than $100,000 in account discrepancies. Currently co-building Knot, a multiplayer AI platform for businesses) Tj T* (and students.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 635.7 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 11.5 Tf 14 TL (Education) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 634 cm
-q
-.7 w
-1 J
-0 0 0 RG
-n 0 0 m 528 0 l S
-Q
-Q
-q
-1 0 0 1 42 619.8 cm
-q
-BT 1 0 0 1 0 1.9 Tm 11.2 TL /F2 9.3 Tf 0 0 0 rg (UC Davis) Tj /F1 9.3 Tf ( | Davis, CA) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 608.6 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 1.9 Tm /F1 9.3 Tf 11.2 TL (Bachelor of Arts in Economics \(Expected Graduation: June 2027\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 597.4 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 1.9 Tm /F1 9.3 Tf 11.2 TL (Upper Division GPA: 3.7 | Cumulative GPA: 3.3) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 586.2 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 1.9 Tm /F1 9.3 Tf 11.2 TL (Statistics Minor) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 575 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 1.9 Tm /F1 9.3 Tf 11.2 TL (Certifications: Bloomberg Market Concepts, Goldman Sachs Excel Skills for Business, Bloomberg Finance Fundamentals) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 563.8 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 1.9 Tm /F1 9.3 Tf 11.2 TL (Relevant Coursework: Futures and Options, Econometrics, Game Theory, Big Data Economics) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 549.6 cm
-q
-BT 1 0 0 1 0 1.9 Tm 11.2 TL /F2 9.3 Tf 0 0 0 rg (Aalto University) Tj /F1 9.3 Tf ( | Espoo, Finland) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 538.4 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 1.9 Tm /F1 9.3 Tf 11.2 TL (Information Services for Business Program \(Summer 2025\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 527.2 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 1.9 Tm /F1 9.3 Tf 11.2 TL (Graduate-level classes in Data Systems for Business, Digital Services and Big Data Fundamentals.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 516 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 1.9 Tm /F1 9.3 Tf 11.2 TL (Performed SQL analysis on operational data for a retail company to support business decisions.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 497 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 11.5 Tf 14 TL (Experience) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 495.3 cm
-q
-.7 w
-1 J
-0 0 0 RG
-n 0 0 m 528 0 l S
-Q
-Q
-q
-1 0 0 1 42 481.1 cm
-q
-BT 1 0 0 1 0 1.9 Tm 11.2 TL /F2 9.3 Tf 0 0 0 rg (Consultant) Tj /F1 9.3 Tf ( | Cornea Sense, Espoo, Finland \(Summer 2025\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 458.7 cm
-q
-BT 1 0 0 1 4 13.1 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 13.1 Tm /F1 9.3 Tf 11.2 TL (Developed a tailored pricing strategy for an early-stage optical health tech startup, evaluating the feasibility of integrating a) Tj T* (SaaS-based model.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 436.3 cm
-q
-BT 1 0 0 1 4 13.1 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 13.1 Tm /F1 9.3 Tf 11.2 TL (Conducted comprehensive competitor and market analysis, recommending a hybrid SaaS + CAPEX model to balance) Tj T* (scalability and cost-efficiency.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 413.9 cm
-q
-BT 1 0 0 1 4 13.1 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 13.1 Tm /F1 9.3 Tf 11.2 TL (Delivered a strategy report adopted by the company in its market-entry pilot; company subsequently raised \2001.1M \(July) Tj T* (2026\).) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 399.7 cm
-q
-BT 1 0 0 1 0 1.9 Tm 11.2 TL /F2 9.3 Tf 0 0 0 rg (President) Tj /F1 9.3 Tf ( | Theta Chi Fraternity, Davis, CA \(January 2026\226Present\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 377.3 cm
-q
-BT 1 0 0 1 4 13.1 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 13.1 Tm /F1 9.3 Tf 11.2 TL (Identified discrepancies exceeding $100,000 in chapter accounts through a review of financial records; escalated to local) Tj T* (authorities and implemented new controls over spending and reimbursements.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 354.9 cm
-q
-BT 1 0 0 1 4 13.1 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 13.1 Tm /F1 9.3 Tf 11.2 TL (Leading an 8-member executive team to coordinate all chapter operations, driving strategic planning, financial accountability,) Tj T* (and member engagement.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 332.5 cm
-q
-BT 1 0 0 1 4 13.1 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 13.1 Tm /F1 9.3 Tf 11.2 TL (Directing executive board financial oversight, coordinating with the treasurer to produce monthly financial reports and) Tj T* (maintain full compliance with national fraternity accounting standards.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 318.3 cm
-q
-BT 1 0 0 1 0 1.9 Tm 11.2 TL /F2 9.3 Tf 0 0 0 rg (Operations Team) Tj /F1 9.3 Tf ( | Baja SAE Club, UC Davis \(September 2025\226Present\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 295.9 cm
-q
-BT 1 0 0 1 4 13.1 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 13.1 Tm /F1 9.3 Tf 11.2 TL (Built and managed annual budget across design, manufacturing, and competition logistics; tracked budget-vs-actual) Tj T* (spending, reducing excess spend by 8%.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 273.5 cm
-q
-BT 1 0 0 1 4 13.1 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 13.1 Tm /F1 9.3 Tf 11.2 TL (Coordinated sponsorship and fundraising initiatives, securing financial partnerships and in-kind donations that increased total) Tj T* (club funding by 24% YoY.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 251.1 cm
-q
-BT 1 0 0 1 4 13.1 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 13.1 Tm /F1 9.3 Tf 11.2 TL (Implemented cost-tracking and procurement systems to monitor expenditures, streamline sponsorship payments, file grants) Tj T* (and ensure financial compliance with the university.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 236.9 cm
-q
-BT 1 0 0 1 0 1.9 Tm 11.2 TL /F2 9.3 Tf 0 0 0 rg (Warehouse Associate) Tj /F1 9.3 Tf ( | Marin Cheese Company, San Rafael, CA \(Summer 2026\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 214.5 cm
-q
-BT 1 0 0 1 4 13.1 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 13.1 Tm /F1 9.3 Tf 11.2 TL (Received, inspected, and organized incoming cheese shipments to maintain proper temperature control and product quality) Tj T* (standards.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 195.5 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 11.5 Tf 14 TL (Projects) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 193.8 cm
-q
-.7 w
-1 J
-0 0 0 RG
-n 0 0 m 528 0 l S
-Q
-Q
-q
-1 0 0 1 42 179.6 cm
-q
-.101961 .337255 .858824 RG
-n 290.6622 .7375 m 332.0193 .7375 l S
-BT 1 0 0 1 0 1.9 Tm 11.2 TL /F2 9.3 Tf 0 0 0 rg (Knot) Tj /F1 9.3 Tf ( | Building a multiplayer AI platform for businesses and students | ) Tj .101961 .337255 .858824 rg (Knot.build) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 168.4 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 1.9 Tm /F1 9.3 Tf 11.2 TL (Pioneering collaborative AI coworking with cutting-edge agent architecture \(launching October 2026\).) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 149.4 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 11.5 Tf 14 TL (Skills) Tj T* ET
-Q
-Q
-q
-1 0 0 1 42 147.7 cm
-q
-.7 w
-1 J
-0 0 0 RG
-n 0 0 m 528 0 l S
-Q
-Q
-q
-1 0 0 1 36 111.1 cm
-q
-0 0 0 rg
-BT /F1 10 Tf 12 TL ET
-q
-1 0 0 1 0 22.4 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 1.9 Tm 11.2 TL /F1 9.3 Tf 0 0 0 rg (Microsoft Excel & Google Sheets) Tj T* ET
-Q
-Q
-q
-1 0 0 1 270 22.4 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 1.9 Tm 11.2 TL /F1 9.3 Tf 0 0 0 rg (SQL & Data Analysis) Tj T* ET
-Q
-Q
-q
-1 0 0 1 0 11.2 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 1.9 Tm /F1 9.3 Tf 11.2 TL (Financial Modeling) Tj T* ET
-Q
-Q
-q
-1 0 0 1 270 11.2 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 1.9 Tm 11.2 TL /F1 9.3 Tf 0 0 0 rg (Budgeting & Financial Reporting) Tj T* ET
-Q
-Q
-q
-1 0 0 1 0 0 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 1.9 Tm 11.2 TL /F1 9.3 Tf 0 0 0 rg (Market & Competitor Analysis) Tj T* ET
-Q
-Q
-q
-1 0 0 1 270 0 cm
-q
-BT 1 0 0 1 4 1.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 1.9 Tm /F1 9.3 Tf 11.2 TL (AI-Assisted Product Development) Tj T* ET
-Q
-Q
-q
-Q
-Q
-Q
-q
-1 0 0 1 42 96.9 cm
-q
-BT 1 0 0 1 0 1.9 Tm 11.2 TL /F2 9.3 Tf 0 0 0 rg (Interests:) Tj /F1 9.3 Tf ( Financial Markets, Poker, Remote Camping, Seattle Seahawks, Fishing) Tj T* ET
-Q
-Q
- 
+/Annots [ 4 0 R 5 0 R 6 0 R ] /Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 10 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
 
-endstream
+>> /Type /Page
+>>
 endobj
 8 0 obj
 <<
-/F1 9 0 R
-/F2 10 0 R
+/PageMode /UseNone /Pages 10 0 R /Type /Catalog
 >>
 endobj
 9 0 obj
 <<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
+/Author (Kyle Mandelbrot) /CreationDate (D:20261216143659-08'00') /Creator (anonymous) /Keywords () /ModDate (D:20261216143659-08'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Kyle Mandelbrot | Resume) /Trapped /False
 >>
 endobj
 10 0 obj
 <<
-/BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
+/Count 1 /Kids [ 7 0 R ] /Type /Pages
 >>
 endobj
 11 0 obj
 <<
-/Author (Kyle Mandelbrot)
-/CreationDate (D\07220261014165340\05507\04700\047)
-/Creator (\050unspecified\051)
-/Keywords ()
-/ModDate (D\07220261014165340\05507\04700\047)
-/Producer (ReportLab PDF Library \055 \050opensource\051)
-/Subject (\050unspecified\051)
-/Title (Kyle Mandelbrot Resume)
-/Trapped /False
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3145
 >>
+stream
+Gatm>gN)%.&q/)-i*dujZR^$@([63J=gh8S`#GoIeC7O\"em+G0hH>/Z(nFKr14+r:)l8+<N1"LM/"kBGFq&.fO?3,=o)cq0Qqc_rcqp,b@Ys6B"<Z>mbY5?]2tkY,2^&]&(o)5kQ0Enr8n$mD`+t>b;290@l#Jh?mfBtrpelikNls_n$DV0V`4)5IUdSof\PH"[;3%onFXk(\+7>=AN<4nKs5B?`_9T#:Ul?ZfYA\s1`SaLm27^3d'_frO.(90,P8(2q>4GK&tZ6o]ZaCOY77UG6n6m)hT_Nk=Qf3S3]-*<AAW0?2!i"rIZN1LcQUYb^%IJ8@Fn_KMA,^R=4d",rl,!mR(B/3j-)^HZB1nB&j@r+2ZrfdnGE\K]r`1h2[o2fl$X?bS"-LLF,]#pkA3%4rPl%q.S4m!q^0X&rE6ft4`8/F_Ru;i]RE$aZN_$A3CmuKLLub3*u=4%5KJGI7k.MqN!`UMeOlV`H^*WXEHYRW;ALR,P/pVa%+m<)3>8q;BdB'>=dI6%VAjn=kG?ht->Zhe2PS-:'=O2U:F!tkVB/-3aN_.='79'0-22%.,Ll/)ZkRcm#??WbY_Ag/Bj$'?e9%fBKK3[[c2L763Pf;O'ut^$i21l5CjsJI<IS:c*;`iJCX(E<]uO%?UbKOKk77^IpB&7497Bl0g<9HRof\C*'AiTYF%Q$[5-F%X6$No04)bW^E!@(TU"\LZ/`rg;BSV>;/Y;NH.q5@81sZ1d19/[?0C2;D*SqcHiYQcu%#df`@W/;H0\`sIHb?UWm>V"&-U..(\c=ruZ[Fb*n&Xh^I)o,'dk_;l&9.@*H@E^NI/+.S<(RhVWRnfK*:1&s)Fnh[Za:9h.G(k#eDc.P`_%OMO`/kecgO;ZRR4i'-"?mD`@I#u]1))%*M4R-7(nq,>j+40XU:JR!Y=u_/i4)p0s5hr9cO[F02U=a6)jF"?Z,=dcjS'p3laS>>IkEOGi1#:<TSoWFu`tI<E\FX-C+=n#'\L+\0sY6KI8[qm^>ID+O<us6&h/BYC\n_oO=M>^=*eMSB%I8+&](`\GWecr90FuLo%o[Xat>ha<FPt6?/#Uo"4)8BO7Q,VF7=,]+t-oN5X3C@b80Ej?/!RT_8\p#8'3s*1RX:E29N!/M0qb`IaHaSusP"a=2-t:q(1<KZHjmr,u/+,5Jg)cK%G=d<c-IOh)eUQGWC.eOpjjrMHkiDnND57n__;&,TDc_mW";aCX'HB=TFa9E@MDnT;fb],PqjT6C]8>#\Y%ne+!X$1phXRSLm\A.NFUDI_k#JD&hB4d.:lm`>(eK0$:W[L@-b-BKK.%WBJ'JLh<:2Gnk[%KO,n8p3K=/5K.#PJ0tj5i2(=K"e#fnNYa9IjQ@*bZqo&E65W:@_knsVmgb>pn/9DGQ)3Bk/9+$Io)+m>Fo8AN(9feOR,RT;(aVeQ`,d^S#^9kP-pXH\VO5!.e*Ij'T]hE,aBV)$`l_"WcTKV;/Z7PAKBPY16J^fM.rA_aCIjG:.p^)`DRofe:egJNrsH9koC=#%hGO/SI"5]LaoN%8G^nX>mT.\$[c$t8?,/GbD9`fqt)D@hh6e=AW0;&-2>Spf5(S>lY=#i)\)2nLtY/4"eu[s/A3FPp`iECmVTU`P).%hD/qJsBP=A.85_qM^f>8@#BuRD?9gR4qag0em_MD9?+o^Da6jMt_u%2c)7C2>"4Np9;uR(DCjsYFEOD=@DR)ZKL1oq``]GC?3+:IhhUi\=Q;/qJlNrhBi$-9D3[Df9$=U%!>/W'q\g_'X9dfR@[H8'#?5m:0.ct*?>[k+?Vj?5&"dfAqNR):uLC[tWD_Pt,\7;)kNWm1>/6I6[V1bq-.6.Y-;6nS4NQ28+5'*2[*"@.*Bq[f>-koCs)3Rq[`E$TYbZR<hjBNIh?=XtnQ/6:`=;fH.<"-Jadj_`8@Om_P</'d<-.*N%77mo!QD9uEmAAmb^BT)?rIsVAcS]_-=,4][R>n?j%<H1HEmXP)<Ktrj))Q)2Xs,QZDH93$6:lqE"XPl[fJ#,^I7I'7>%h)eK<GoU9&1(-j%$Dgj4'SsFd'su,tCh+6c>g<s2f>e<E13p]I4ILWB>P`V$#2^[,$:Y3k!sS""5oJYfNOS\J#Cq.D+PS0&f?dolJ:n*]/LZQ"=Um"r%OE=&_@PF4N[GU@Jah-0]`?'rFnTOA$aX%@CGSj&X/$HmmD=AZ?,5,eE:a\QT`t-60P"A:K/s`lt1Hfa_4d?^*7h+o"N<M*269Y-t8>'_r$B*eGh'`uQ"nK-6GW!mOW=Kp[6F3$2q%[Jed@H=LmXN!<@>5\._jLVEF\QSS&:]UL)X)ZdX.^'DC.$6GD>&^`L:k_D6I$bTbV'.+cFN1j@O$Ms+XGe+KHC/)apSDT?IhXd2)9[l\Q#?.p&[j&kDZa5>WU)FTV?>,ANPPVqOdf`rI/KF6_.!MM]hsQf@>\Rkd[D=YI5X;7<BLfYboPTN&QTQ=9mUeOm>@<9L5h#$g_Sgb[<5:&u3uhNV3)[Z[/Y.`cqM.PA9@@"!UL><'nHn<Y<noPs6^l^tKDlRL#"HdHXNKFU&$_j4(?2M)T0qV%3.[ca[V8p"FTjB;jh4gWr3hLK8U]*.LIF]:c)H?l":G00E]uMMYQDEslC_2`*HYD4fU[@`0Brq4_n"5T6Jib$"aABpcA9T]2$,jYSsoTIS&W.M*SZslN]41:^)BWQ'W_1*$nbn6,D!R>Zt>mAbX/daj14Ki]p3/SZQl%-op-.m]dYNS=[H2-=j2)'=\iqbat3iYUjO&<igHi),,bE(Xr2^t!33$NEiN?+50.!*>&#*P/XG]Cl'T5pZlgM:QPI0Q-<_kINe?-kC52q`^u2K@>.)&Dql!QMmHMa&9"2Kgp$,bK([;u$eS6U?^])?^_@PkK,96Tk_8+KaUp4+*bN;.U21)+J#(#hU,5N2Fq@QdLlY+!nf$IP\W.&$E^sAK.I9;5m6utj0C4NTGFO?)g=!Rm0>mH"+*9RU>cI-G(`rQ1Ep[k=G+ZgCX^cf[D.:DKN2:nG'p%[+ZZVeOc5`aqP!SU\F?VW>p@f?RE?8lD:el0e[=ibO%_+XVt$W3/-al+$P*_)iBf%V04^P9=eY\SA7nd2TF;..uZ:GR@jF";K<&et\djcB->ND%7aBst6Irs+>=_MJ~>endstream
 endobj
 xref
 0 12
 0000000000 65535 f 
-0000000015 00000 n 
-0000000083 00000 n 
-0000000142 00000 n 
-0000000361 00000 n 
-0000000546 00000 n 
-0000000729 00000 n 
-0000000906 00000 n 
-0000010263 00000 n 
-0000010305 00000 n 
-0000010412 00000 n 
-0000010525 00000 n 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000497 00000 n 
+0000000668 00000 n 
+0000000832 00000 n 
+0000001057 00000 n 
+0000001126 00000 n 
+0000001409 00000 n 
+0000001469 00000 n 
 trailer
 <<
+/ID 
+[<24b1eaa9c0aa56f1dfee6ff3d88694b6><24b1eaa9c0aa56f1dfee6ff3d88694b6>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 9 0 R
+/Root 8 0 R
 /Size 12
-/Root 1 0 R
-/Info 11 0 R
-/ID [ <1f1756c1d174ccf53b5a9e355ae04b96> <1f1756c1d174ccf53b5a9e355ae04b96> ]
 >>
 startxref
-10853
+4706
 %%EOF

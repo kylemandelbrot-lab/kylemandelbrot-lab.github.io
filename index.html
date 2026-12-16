@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kyle Mandelbrot</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #020814;
+      --blue: #1e40af;
+      --electric: #3b82f6;
+      --gold: #f59e0b;
+      --pink: #ec4899;
+      --white: #f8fafc;
+      --gray: #94a3b8;
+      --card: #0f1e38;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── GALAXY CANVAS ── */
+    #galaxy-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    nav, section, footer { position: relative; z-index: 1; }
+
+    /* ── PLANETS ── */
+    .planet {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      display: none;
+    }
+
+    /* ── SEMI-TRANSPARENT CARDS ── */
+    .edu-card, .exp-card, .info-card {
+      background: rgba(10, 20, 50, 0.72) !important;
+      backdrop-filter: blur(8px);
+    }
+    nav {
+      background: rgba(2, 8, 20, 0.82) !important;
+    }
+    #hero { background: transparent; }
+    #hero .hero-bg { opacity: 0.4; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 4rem;
+      background: rgba(5, 13, 31, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(59,130,246,0.15);
+    }
+    .nav-logo {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #3b82f6, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 4rem 6rem;
+    }
+    .hero-bg { display: none; }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative;
+      max-width: 1100px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      text-align: left;
+    }
+    .hero-text { flex: 1; }
+    .hero-photo {
+      flex-shrink: 0;
+      width: 280px;
+      height: 340px;
+      position: relative;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 16px;
+      display: block;
+      border: 2px solid rgba(59,130,246,0.3);
+      box-shadow: 0 0 40px rgba(59,130,246,0.2), 0 0 80px rgba(236,72,153,0.1);
+    }
+    .hero-photo::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(59,130,246,0.4), rgba(236,72,153,0.3), rgba(245,158,11,0.2));
+      z-index: -1;
+    }
+    @media (max-width: 768px) {
+      .hero-content { flex-direction: column; text-align: center; }
+      .hero-photo { width: 200px; height: 240px; }
+      .typewriter-line, .hero-ctas { justify-content: center; }
+      .hero-subtitle { margin-left: auto; margin-right: auto; }
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: rgba(59,130,246,0.15);
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--electric);
+      margin-bottom: 1.5rem;
+    }
+    .typewriter-line {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 1.25rem;
+      min-height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45em;
+    }
+    .typewriter-line .tw-prefix { color: #94a3b8; }
+    .typewriter-line .tw-typed {
+      background: linear-gradient(90deg, #3b82f6, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+    .typewriter-line .tw-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: #ec4899;
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.9s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .hero-name {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .hero-name span {
+      background: linear-gradient(135deg, #3b82f6 0%, #ec4899 50%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--gray);
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-subtitle strong { color: var(--white); font-weight: 600; }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2rem;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(59,130,246,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(59,130,246,0.5); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2rem;
+      background: transparent;
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #3b82f6, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.25rem; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 4rem; max-width: 1100px; margin: 0 auto; }
+    .section-label { display: none; }
+    .section-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+      color: var(--gold);
+    }
+    .section-title span { color: var(--gold); -webkit-text-fill-color: var(--gold); }
+    .section-divider {
+      width: 40px; height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+      opacity: 0.5;
+    }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: #cbd5e1;
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+    .about-text p strong { color: var(--white); font-style: normal; }
+    .about-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .info-card {
+      background: var(--card);
+      border: 1px solid rgba(59,130,246,0.12);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .info-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .info-icon.blue { background: rgba(59,130,246,0.15); }
+    .info-icon.pink { background: rgba(236,72,153,0.15); }
+    .info-icon.gold { background: rgba(245,158,11,0.15); }
+    .info-card-text { font-size: 0.9rem; }
+    .info-card-text strong { display: block; color: var(--white); font-weight: 600; }
+    .info-card-text span { color: var(--gray); }
+
+    /* ── EDUCATION ── */
+    #education .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid rgba(59,130,246,0.12);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .edu-card:hover { border-color: rgba(59,130,246,0.4); transform: translateY(-3px); }
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #3b82f6, #ec4899);
+    }
+    .edu-school {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+      color: var(--white);
+    }
+    .edu-degree {
+      color: #2dd4bf;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .edu-meta {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    .edu-bullets { list-style: none; }
+    .edu-bullets li {
+      font-size: 0.875rem;
+      color: #94a3b8;
+      padding: 0.3rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+      font-style: italic;
+    }
+    .edu-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #2dd4bf;
+      font-style: normal;
+    }
+    .cert-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .cert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fbbf24;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience .timeline { position: relative; }
+    #experience .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #3b82f6, #ec4899, transparent);
+    }
+    .timeline-item {
+      padding-left: 60px;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 11px;
+      top: 6px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      border: 3px solid var(--navy);
+      box-shadow: 0 0 0 2px rgba(59,130,246,0.4);
+    }
+    .exp-card {
+      background: rgba(10, 20, 50, 0.55);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.2s;
+      backdrop-filter: blur(6px);
+    }
+    .exp-card:hover { border-color: rgba(255,255,255,0.14); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .exp-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+    .exp-date {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 600;
+      font-style: italic;
+      white-space: nowrap;
+    }
+    .exp-company {
+      font-size: 0.88rem;
+      color: #2dd4bf;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      padding: 0.35rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      line-height: 1.7;
+      font-style: italic;
+    }
+    .exp-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #2dd4bf;
+      font-size: 0.85rem;
+      font-style: normal;
+    }
+    .exp-bullets li strong { color: #e2e8f0; font-style: normal; }
+
+    /* ── SKILLS ── */
+    #skills .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .skill-group h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0em;
+      color: #2dd4bf;
+      margin-bottom: 1.25rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .skill-tag {
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+    .skill-tag:hover { transform: translateY(-2px); }
+    .skill-tag.blue { background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); color: #93c5fd; }
+    .skill-tag.pink { background: rgba(236,72,153,0.15); border: 1px solid rgba(236,72,153,0.3); color: #f9a8d4; }
+    .skill-tag.gold { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color: #fcd34d; }
+    .skill-tag.green { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.3); color: #86efac; }
+    .coursework-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .course-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      font-style: italic;
+    }
+    .course-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #ec4899);
+      flex-shrink: 0;
+    }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; padding-bottom: 8rem; }
+    #contact .section-divider { margin: 0 auto 3rem; }
+    .contact-subtitle {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 3rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+    .contact-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.75rem;
+      background: var(--card);
+      border: 1px solid rgba(59,130,246,0.15);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+    .contact-link:hover {
+      border-color: rgba(59,130,246,0.5);
+      background: rgba(59,130,246,0.08);
+      transform: translateY(-2px);
+    }
+    .contact-link .link-icon {
+      font-size: 1.2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { padding: 7rem 1.5rem 4rem; }
+      section { padding: 4rem 1.5rem; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      #education .edu-grid { grid-template-columns: 1fr; }
+      #skills .skills-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-stats { gap: 2rem; }
+      .contact-links { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- GALAXY BACKGROUND -->
+<canvas id="galaxy-canvas"></canvas>
+
+<!-- PLANETS -->
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KM</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="typewriter-line">
+        <span class="tw-prefix">I'm a</span>
+        <span class="tw-typed" id="tw-text"></span><span class="tw-cursor"></span>
+      </div>
+      <div class="hero-tag">&#x2022; Open to Opportunities</div>
+      <h1 class="hero-name">
+        Kyle <span>Mandelbrot</span>
+      </h1>
+      <p class="hero-subtitle">
+        Economics student at <strong>UC Davis</strong> with international experience in strategy, data analysis, and financial operations, built for roles at the intersection of <strong>business and analytics</strong>.
+      </p>
+      <div class="hero-ctas">
+        <a href="mailto:kylemandelbrot@gmail.com" class="btn-primary">&#x2709; Get in Touch</a>
+        <a href="https://www.linkedin.com/in/kyle-mandelbrot" target="_blank" class="btn-secondary">&#x1f517; LinkedIn</a>
+        <a href="Kyle_Mandelbrot_Resume.pdf" target="_blank" class="btn-secondary">&#x1f4c4; Resume</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="headshot.png" alt="Kyle Mandelbrot" />
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-title">About Me</h2>
+  <div class="section-divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>junior at UC Davis</strong> studying Economics with a minor in Statistics, expected to graduate in June 2027. I'm passionate about the intersection of data, strategy, and finance, and how analytical thinking drives real business decisions.</p>
+      <p>In the summer of 2025, I studied at <strong>Aalto University in Finland</strong> and consulted for an early-stage health tech startup, where I built a pricing strategy and market-entry framework. The company adopted the strategy report in its pilot and has since raised &euro;1.1M.</p>
+      <p>Outside the classroom, I serve as <strong>President of Theta Chi</strong> and manage operations for UC Davis's Baja SAE racing team, roles that have sharpened my financial management, team leadership, and strategic planning skills.</p>
+      <p>I'm drawn to roles in <strong>finance, consulting, strategy, and data analytics</strong> where I can bring both quantitative rigor and business instinct to the table.</p>
+    </div>
+    <div class="about-cards">
+      <div class="info-card">
+        <div class="info-icon blue">&#x1f393;</div>
+        <div class="info-card-text">
+          <strong>UC Davis</strong>
+          <span>B.A. Economics · Minor in Statistics · Expected June 2027</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon pink">&#x1f30d;</div>
+        <div class="info-card-text">
+          <strong>Aalto University, Finland</strong>
+          <span>International Exchange · Summer 2025</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon gold">&#x1f4de;</div>
+        <div class="info-card-text">
+          <strong>(415) 858-4022</strong>
+          <span>Available for internships & full-time roles</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon blue">&#x1f4cd;</div>
+        <div class="info-card-text">
+          <strong>Davis, CA</strong>
+          <span>Open to relocation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <h2 class="section-title">Education</h2>
+  <div class="section-divider"></div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-school">University of California, Davis</div>
+      <div class="edu-degree">B.A. Economics · Minor in Statistics</div>
+      <div class="edu-meta">Davis, CA &nbsp;·&nbsp; GPA: 3.3 &nbsp;·&nbsp; Expected June 2027</div>
+      <ul class="edu-bullets">
+        <li>Futures &amp; Options, Econometrics, Game Theory</li>
+        <li>Big Data Economics, Statistics</li>
+      </ul>
+
+    </div>
+    <div class="edu-card">
+      <div class="edu-school">Aalto University</div>
+      <div class="edu-degree">Information Services for Business Program</div>
+      <div class="edu-meta">Espoo, Finland &nbsp;·&nbsp; June – August 2025</div>
+      <ul class="edu-bullets">
+        <li>Graduate-level coursework in Data Systems for Business, Digital Services, and Big Data Fundamentals</li>
+        <li>Performed SQL analysis on operational data for a retail company to support business decisions</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cert-grid">
+    <span class="cert-badge">&#x1f3c5; Bloomberg Market Concepts</span>
+    <span class="cert-badge">&#x1f3c5; Goldman Sachs – Excel Skills for Business</span>
+    <span class="cert-badge">&#x1f3c5; Bloomberg Finance Fundamentals</span>
+    <span class="cert-badge">&#x1f3c5; Anthropic – Claude Code 101</span>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">What I've Done</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="section-divider"></div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Consultant · Cornea Sense</div>
+          <div class="exp-date">Jun – Aug 2025</div>
+        </div>
+        <div class="exp-company">Internship &nbsp;·&nbsp; Espoo, Finland</div>
+        <ul class="exp-bullets">
+          <li>Developed a <strong>tailored pricing strategy</strong> for an early-stage optical health tech startup, evaluating the feasibility of a SaaS-based model.</li>
+          <li>Conducted comprehensive <strong>competitor and market analysis</strong>, recommending a hybrid SaaS + CAPEX model to balance scalability and cost-efficiency.</li>
+          <li>Delivered a strategy report <strong>adopted by the company</strong> in its market-entry pilot; the company subsequently <strong>raised &euro;1.1M</strong> (July 2026).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">President · Theta Chi Fraternity</div>
+          <div class="exp-date">Jan 2026 – Present</div>
+        </div>
+        <div class="exp-company">UC Davis &nbsp;·&nbsp; Davis, CA</div>
+        <ul class="exp-bullets">
+          <li>Identified <strong>discrepancies exceeding $100,000</strong> in chapter accounts through a review of financial records; escalated to local authorities and implemented new spending and reimbursement controls.</li>
+          <li>Lead an <strong>8-member executive team</strong> coordinating chapter operations, strategic planning, financial accountability, and member engagement.</li>
+          <li>Direct executive board financial oversight, coordinating with the treasurer to produce monthly financial reports and maintain compliance with national fraternity accounting standards.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Operations Team · Baja SAE Club</div>
+          <div class="exp-date">Sep 2025 – Present</div>
+        </div>
+        <div class="exp-company">UC Davis &nbsp;·&nbsp; Davis, CA</div>
+        <ul class="exp-bullets">
+          <li>Built and managed the annual budget across design, manufacturing, and competition logistics, tracking budget-vs-actual spending and <strong>reducing excess spend by 8%</strong>.</li>
+          <li>Coordinated sponsorship and fundraising initiatives, securing financial partnerships and in-kind donations that <strong>increased total club funding by 24% YoY</strong>.</li>
+          <li>Implemented cost-tracking and procurement systems to monitor expenditures, streamline sponsorship payments, file grants, and ensure financial compliance with the university.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Warehouse Associate · Marin Cheese Company</div>
+          <div class="exp-date">Jun – Aug 2026</div>
+        </div>
+        <div class="exp-company">Full-time &nbsp;·&nbsp; San Rafael, CA</div>
+        <ul class="exp-bullets">
+          <li>Received, inspected, and organized incoming cheese shipments, maintaining proper temperature control and product quality standards.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Bring</div>
+  <h2 class="section-title">My Skills</h2>
+  <div class="section-divider"></div>
+  <div class="skills-layout">
+    <div>
+      <div class="skill-group">
+        <h3>Technical Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag blue">SQL</span>
+          <span class="skill-tag blue">Python</span>
+          <span class="skill-tag blue">Data Analysis</span>
+          <span class="skill-tag blue">Database Modeling</span>
+          <span class="skill-tag green">Microsoft Excel</span>
+          <span class="skill-tag green">Google Sheets</span>
+        </div>
+      </div>
+      <br />
+      <div class="skill-group">
+        <h3>Business Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag pink">Financial Modeling</span>
+          <span class="skill-tag pink">Market Analysis</span>
+          <span class="skill-tag pink">Strategic Planning</span>
+          <span class="skill-tag pink">Budget Management</span>
+          <span class="skill-tag gold">Pricing Strategy</span>
+          <span class="skill-tag gold">Fundraising</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group">
+        <h3>Relevant Coursework</h3>
+        <div class="coursework-list">
+          <div class="course-item"><div class="course-dot"></div>Futures &amp; Options</div>
+          <div class="course-item"><div class="course-dot"></div>Econometrics</div>
+          <div class="course-item"><div class="course-dot"></div>Game Theory</div>
+          <div class="course-item"><div class="course-dot"></div>Big Data Economics</div>
+          <div class="course-item"><div class="course-dot"></div>Data Systems for Business</div>
+          <div class="course-item"><div class="course-dot"></div>Big Data Fundamentals</div>
+        </div>
+      </div>
+      <br />
+      <div class="skill-group">
+        <h3>Interests</h3>
+        <div class="skill-tags">
+          <span class="skill-tag gold">Financial Markets</span>
+          <span class="skill-tag blue">Game Theory</span>
+          <span class="skill-tag pink">Poker</span>
+          <span class="skill-tag green">Seattle Seahawks</span>
+          <span class="skill-tag blue">Fishing</span>
+          <span class="skill-tag green">Remote Camping</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2 class="section-title">Contact</h2>
+  <div class="section-divider"></div>
+  <p class="contact-subtitle">I'm actively seeking internships and full-time opportunities in finance, consulting, strategy, and data analytics. Let's talk.</p>
+  <div class="contact-links">
+    <a href="mailto:kylemandelbrot@gmail.com" class="contact-link">
+      <span class="link-icon">&#x2709;</span>
+      kylemandelbrot@gmail.com
+    </a>
+    <a href="tel:4158584022" class="contact-link">
+      <span class="link-icon">&#x1f4de;</span>
+      (415) 858-4022
+    </a>
+    <a href="https://www.linkedin.com/in/kyle-mandelbrot" target="_blank" class="contact-link">
+      <span class="link-icon">&#x1f517;</span>
+      linkedin.com/in/kyle-mandelbrot
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Kyle Mandelbrot &nbsp;·&nbsp; Built for recruiters, not robots.</p>
+</footer>
+
+<script>
+// ── TYPEWRITER ──
+const TW_PHRASES = [
+  'Economics & Stats Student',
+  'Data Analyst',
+  'Finance Enthusiast',
+  'Avid Learner',
+  'Problem Solver',
+  'Hard Worker',
+];
+const twEl = document.getElementById('tw-text');
+let twPhrase = 0, twChar = 0, twDeleting = false;
+function typewrite() {
+  const phrase = TW_PHRASES[twPhrase];
+  if (!twDeleting) {
+    twEl.textContent = phrase.slice(0, ++twChar);
+    if (twChar === phrase.length) { setTimeout(() => { twDeleting = true; typewrite(); }, 1800); return; }
+    setTimeout(typewrite, 68);
+  } else {
+    twEl.textContent = phrase.slice(0, --twChar);
+    if (twChar === 0) { twDeleting = false; twPhrase = (twPhrase + 1) % TW_PHRASES.length; setTimeout(typewrite, 400); return; }
+    setTimeout(typewrite, 38);
+  }
+}
+typewrite();
+
+// ── GALAXY CANVAS ──
+const canvas = document.getElementById('galaxy-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', () => { resize(); initStars(); });
+
+// Neural network nodes
+const NET_COUNT = 75;
+const nodes = Array.from({ length: NET_COUNT }, () => ({
+  x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+  vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4
+}));
+function resetNodes() {
+  nodes.forEach(n => { n.x = Math.random() * canvas.width; n.y = Math.random() * canvas.height; });
+}
+window.addEventListener('resize', resetNodes);
+function drawGalaxy() {
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  nodes.forEach(n => {
+    n.x += n.vx; n.y += n.vy;
+    if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+    if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+  });
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 190) {
+        ctx.strokeStyle = `rgba(96,165,250,${0.4 * (1 - d / 190)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+  }
+  ctx.fillStyle = 'rgba(147,197,253,0.6)';
+  nodes.forEach(n => { ctx.beginPath(); ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2); ctx.fill(); });
+  requestAnimationFrame(drawGalaxy);
+}
+drawGalaxy();
+
+</script>
+
+</body>
+</html>

@@ -137,6 +137,86 @@
     sprite(x,y,flap?['w........w','ww..bb..ww','.wbbbbbww.','..bbebbb..','...bbbb...']:['..........','ww..bb..ww','.wbbbbbww.','..bbebbb..','...bbbb...'],{w:'#47404e',b:'#746075',e:'#f1ae81'},s,ctx);
   }
 
+  function house(x,y,s=1,variant=0){
+    const roof=variant?'#70543e':'#a35a3c',roofLit=variant?'#a78659':'#dd9154';
+    const w=24*s,h=18*s;
+    // Stone footing, timber frame, plaster wall, staggered tile roof.
+    rect(x-w/2-2*s,y-3*s,w+4*s,3*s,'#6a6b60');
+    for(let i=0;i<6;i++)rect(x-w/2+i*4*s,y-3*s,3*s,s,'#98998a');
+    rect(x-w/2,y-h,w,h-3*s,'#d3ac75');
+    rect(x-w/2,y-h,w,2*s,'#755036');rect(x-w/2,y-h,3*s,h-2*s,'#795033');rect(x+w/2-3*s,y-h,3*s,h-2*s,'#735032');
+    for(let z=0;z<4;z++)rect(x-w/2+4*s,y-h+z*4*s,w-8*s,s,'#bb8e58');
+    rect(x-2*s,y-12*s,6*s,9*s,'#6e4732');rect(x-s,y-11*s,4*s,8*s,'#947047');rect(x+2*s,y-7*s,s,s,'#ead190');
+    for(const side of [-1,1]){
+      const xx=x+side*7*s-2*s;rect(xx,y-13*s,5*s,5*s,'#5d4b39');rect(xx+s,y-12*s,3*s,3*s,'#f8cd75');rect(xx+2*s,y-12*s,s,3*s,'#7d6946');
+    }
+    rect(x+5*s,y-h-12*s,4*s,12*s,'#736b64');rect(x+4*s,y-h-13*s,6*s,2*s,'#a09886');
+    for(let i=0;i<6;i++){
+      const width=(30-i*4)*s,yy=y-h-(i+1)*2*s;
+      rect(x-width/2,yy,width,3*s,roof);rect(x-width/2,yy,width,s,roofLit);
+      for(let j=0;j<width/s;j+=4)rect(x-width/2+j*s,yy+s,s,s,'#754f3a');
+    }
+    rect(x-3*s,y-h-14*s,6*s,2*s,roofLit);
+    for(let i=0;i<3;i++){const xx=x+6*s+i*2*s,yy=y-h-16*s-i*4*s;rect(xx,yy,3*s,2*s,'rgba(219,221,205,.45)');}
+  }
+  function well(x,y,s){
+    rect(x-7*s,y-5*s,14*s,5*s,'#777a70');rect(x-6*s,y-4*s,12*s,2*s,'#939687');
+    rect(x-6*s,y-6*s,12*s,2*s,'#354e58');rect(x-4*s,y-6*s,7*s,s,'#7db5c5');
+    rect(x-7*s,y-16*s,2*s,12*s,'#80583b');rect(x+5*s,y-16*s,2*s,12*s,'#80583b');
+    rect(x-9*s,y-17*s,18*s,3*s,'#a16a40');rect(x-7*s,y-19*s,14*s,2*s,'#c18b4c');
+    rect(x,y-14*s,1*s,7*s,'#e0c28a');rect(x-1*s,y-8*s,3*s,3*s,'#7f8076');
+  }
+  function villager(x,y,s=1){
+    sprite(x,y-14*s,['..ooaaa..','..aaggga.','..gggggg.','..ggegeg.','..gggngg.','...ggg...','..rrrrr..','.rrrrrrr.','.rbbbbbrr','..rbbbr..','..rbbbr..','..rbbbr..','..r...r..','..bb.bb..'],{o:'#725033',a:'#ccad6c',g:'#e0b68a',e:'#4d4333',n:'#b38761',r:'#824d3a',b:'#d4bc92'},s);
+  }
+  function farm(x,y,s){
+    rect(x-11*s,y-2*s,22*s,3*s,'#7f5232');
+    for(let i=0;i<6;i++){const xx=x+(i-2.5)*3.7*s;rect(xx,y-5*s,s,4*s,'#77a64c');rect(xx-s,y-5*s,3*s,s,'#b0b95b');rect(xx,y-7*s,s,2*s,'#e3b765');}
+    rect(x-12*s,y-7*s,s,7*s,'#9b7545');rect(x+12*s,y-7*s,s,7*s,'#9b7545');rect(x-12*s,y-4*s,24*s,s,'#bb965a');
+  }
+  function slime(x,y,s=1){
+    sprite(x,y-10*s,['..gggggg..','.gllllllg.','gllhhhhllg','glhllllhlg','glllddllg.','gldllldllg','gllllllllg','glmmllmmlg','.gllllllg.','..gggggg..'],{g:'#397755',l:'#80bc68',h:'#c5dc8c',m:'#599650',d:'#234d3a'},s);
+  }
+  function spider(x,y,s=1){
+    sprite(x,y-9*s,['.a.......a.','a.a.....a.a','a..bbbbb..a','.abbhbhbba.','a.bbdedbb.a','a..bbbbb..a','.aa.bbb.aa.','a..a...a..a','a..a...a..a'],{a:'#6a5559',b:'#4b3944',h:'#8c6a72',d:'#271d26',e:'#f09267'},s);
+  }
+  function wanderer(x,y,s=1){
+    sprite(x,y-15*s,['..kkkkk..','..kgggk..','..gngng..','..ggggg..','...ggg...','..rrrrr..','.rrvrvrr.','.rrvvvrr.','.grvvvrg.','..rrrrr..','...rrr...','..bbbmb..','..bb.bb..','..bb.bb..','..dd.dd..'],{k:'#365846',g:'#90ab6b',n:'#26382f',r:'#735840',v:'#b18e58',b:'#514e52',m:'#747079',d:'#302f36'},s);
+  }
+  // Connected stair-step excavations and hand-built ladder bridges between levels.
+  function shaft(x,y0,y1,dir=1,wide=19){
+    const step=12;
+    let px=x;
+    for(let y=y0;y<y1;y+=step){
+      const t=(y-y0)/(y1-y0), xx=x+Math.round((Math.sin(t*Math.PI*.85)*dir*24)/5)*5; 
+      rect(xx-2,y,wide+4,step+2,'#55534e');
+      rect(xx,y,wide,step+1,'#151e24');
+      rect(xx+1,y,2,step,'#363d3b');rect(xx+wide-3,y,2,step,'#303a3d');
+      if(y>y0){rect(Math.min(px,xx),y-2,Math.abs(px-xx)+wide,4,'#1a2328');}
+      if(Math.round((y-y0)/step)%3===0){
+        rect(xx+2,y+step-3,wide-4,3,'#a47b4d');rect(xx+2,y+step,wide-4,1,'#513e32');torch(xx+wide-5,y+step-9);
+      } else {rect(xx+4,y,1,step,'#b08b56');rect(xx+wide-5,y,1,step,'#b08b56');rect(xx+4,y+4,wide-8,2,'#8e673d');}
+      px=xx;
+    }
+  }
+  function pocket(cx,cy,s,variant){
+    // A little stepped side chamber, with a stone lip, hanging growth and a loot ledge.
+    const pts=[[-21,-8],[-17,-8],[-17,-16],[-9,-16],[-9,-20],[9,-20],[9,-16],[17,-16],[17,-10],[22,-10],[22,8],[16,8],[16,14],[-15,14],[-15,8],[-21,8]];
+    poly(pts.map(([x,y])=>[cx+x*s,cy+y*s]),'#69655c');
+    poly(pts.map(([x,y])=>[cx+x*s*.88,cy+y*s*.88]),'#20272b');
+    rect(cx-13*s,cy+9*s,27*s,3*s,'#555e59');rect(cx-13*s,cy+9*s,27*s,s,'#8a8f7c');
+    for(let j=0;j<4;j++){const x=cx+(-12+j*7)*s;rect(x,cy-13*s,2*s,6*s,'#48524b');rect(x+s,cy-8*s,s,4*s,'#3d4846');}
+    if(variant){chest(cx+3*s,cy+9*s,s*.8);torch(cx-13*s,cy+1*s);bonePile(cx-7*s,cy+9*s,s*.74);}
+    else {mushroom(cx-11*s,cy+9*s,s*.8,'#b77c54');mushroom(cx+10*s,cy+9*s,s*.7,'#75b4ac');gem(cx+1*s,cy-3*s,s*.8);}
+  }
+  function oreBlock(x,y,s,palette){
+    const size=10*s;
+    rect(x,y,size,size,'#454d52');rect(x,y,size,1*s,'#818b88');rect(x,y,1*s,size,'#6e7977');
+    rect(x,y+size-1*s,size,s,'#293234');rect(x+size-1*s,y,s,size,'#293234');
+    const spots=[[2,2],[6,3],[4,6],[7,7],[2,8]];
+    spots.forEach(([a,b],i)=>{rect(x+a*s,y+b*s,2.1*s,1.6*s,palette[0]);rect(x+a*s,y+b*s,s,s,palette[1]);});
+  }
+
   function grassland(){
     // Distant terraces, pine forest, foreground sod and tiny wildflowers.
     terracedRidge(surface-V*.27,V*.13,7,'#82afa6',1.0);
@@ -156,16 +236,25 @@
       if(rng()<.28){rect(x,y-5,1,4,'#497b3b');rect(x-1,y-6,2,2,pick(['#e5bd65','#e9d4a1','#f0b8a6']));}
     }
     for(let x=16;x<W;x+=rand(31,49)){
-      if(x>W*.38&&x<W*.60&&rng()<.8)continue;
+      if((x>W*.13&&x<W*.34)||(x>W*.65&&x<W*.88))continue;
       tree(x,groundAt(x)-1,rand(1.6,2.5),rng()<.5);
     }
+    // A small village split around the forest: cottages, a well, a farm and villagers.
+    const unit=W<180?.95:1.7;
+    for(const [f,variant,scale] of [[.205,0,1],[.31,1,.82],[.69,1,.86],[.80,0,1]]){
+      const x=W*f;
+      house(x,groundAt(x)-1,unit*scale,variant);
+    }
+    const wx=W*.27,farmX=W*.74;
+    well(wx,groundAt(wx)-1,unit*.65);farm(farmX,groundAt(farmX)-1,unit*.68);
+    for(const f of [.155,.845])villager(W*f,groundAt(W*f)-1,unit*.7);
     // Two distinctive foreground oaks, with a hive and the small life around it.
-    for (const fraction of [0.115,.89]) {
-      const x=W*fraction, y=groundAt(x)-1, s=W<180?1.0:1.65;
+    for (const fraction of [0.075,.925]) {
+      const x=W*fraction, y=groundAt(x)-1, s=W<180?1.15:2.15;
       oak(x,y,s);
       const hx=x+(fraction<.5?5:-12)*s, hy=y-17*s;
-      hive(hx,hy,s*.85);
-      for(let j=0;j<3;j++)bees.push({x:hx+(j-1)*8*s,y:hy+4*s+j*4*s,s:s*.64,phase:fraction*4+j*2.09});
+      hive(hx,hy,s*.95);
+      for(let j=0;j<3;j++)bees.push({x:hx+(j-1)*8*s,y:hy+4*s+j*4*s,s:s*.87,phase:fraction*4+j*2.09});
       for(let j=0;j<6;j++){
         const xx=x+(j-2.5)*6*s, yy=groundAt(xx)-1;
         rect(xx,yy-5*s,s,5*s,'#39633a');rect(xx-s,yy-5*s,s*3,s,pick(['#f8d053','#f1a3a1','#f6f1dc']));
@@ -174,7 +263,7 @@
     }
     // Tiny grazing animal, campsite and lantern, using original sprite silhouettes.
     const ax=W*.19, ay=groundAt(ax)-1;
-    sprite(ax,ay-9,['..ccccc...','.chhhhcc..','chhhhhhcc.','chhhhhhbb.','.ccccbbee.','..b..b....','..b..b....'],{c:'#b6b8a2',h:'#f6ebcc',b:'#756a53',e:'#342d27'},1.25);
+    sprite(ax,ay-9,['..ccccc...','.chhhhcc..','chhhhhhcc.','chhhhhhbb.','.ccccbbee.','..b..b....','..b..b....'],{c:'#b6b8a2',h:'#f6ebcc',b:'#756a53',e:'#342d27'},W<180?1.3:1.85);
     const fx=W*.81, fy=groundAt(fx)-1;
     rect(fx-4,fy-2,9,2,'#805330');rect(fx-3,fy-4,7,2,'#523b29');
     sprite(fx-3,fy-10,['...y...','..yy...','.oyo.o.','.oyyoo.','ooyyooo','.ooooo.'],{y:'#ffe19b',o:'#e9843c'},1);
@@ -187,10 +276,14 @@
   function textures(y0,y1,palette,step,rate=1){
     for(let y=y0;y<y1;y+=step) for(let x=0;x<W;x+=step){
       if(rng()>rate)continue;
-      rect(x,y,step,step,pick(palette));
-      if(rng()<.66)rect(x+1,y+1,rand(1,step-1),1,pick(palette));
-      if(rng()<.52){rect(x,y+step-1,step,1,'rgba(18,21,23,.13)');rect(x+step-1,y,1,step,'rgba(18,21,23,.09)');}
-      if(rng()<.3)rect(x+2,y+2,Math.max(1,step*.4),2,'rgba(240,220,180,.09)');
+      const c=pick(palette);
+      rect(x,y,step,step,c);
+      rect(x,y,step,1.35,'rgba(244,224,189,.20)');
+      rect(x,y,1.3,step,'rgba(222,212,183,.13)');
+      rect(x,y+step-1.5,step,1.5,'rgba(10,13,17,.36)');
+      rect(x+step-1.5,y,1.5,step,'rgba(10,13,17,.33)');
+      if(rng()<.8){rect(x+2,y+2,Math.max(2,step*.38),2,pick(palette));rect(x+step*.59,y+step*.54,3,2,pick(palette));}
+      if(rng()<.25)rect(x+3,y+step-4,Math.max(1,step*.31),1,'rgba(235,223,203,.18)');
     }
   }
   function band(y,amount,color,phase){
@@ -255,12 +348,13 @@
         rect(x-4,yy-V*.13,30,4,'#a37949');rect(x-5,yy-V*.13+4,32,2,'#513926');torch(x+6,yy-V*.09);
       }
       // Mine cart with visible wheels and ore load.
-      const cx=W*.22;rect(cx,yy+3,21,9,'#5b686c');rect(cx+2,yy+2,17,2,'#a1acad');rect(cx+3,yy+6,15,4,'#37424a');
-      rect(cx+3,yy+12,4,4,'#10151b');rect(cx+14,yy+12,4,4,'#10151b');ore(cx+10,yy,'#c2ae80','#9d8052',.6);
+      const cx=W*.21,cs=W<180?1:1.35;
+      rect(cx,yy+12-9*cs,21*cs,9*cs,'#5b686c');rect(cx+2*cs,yy+12-10*cs,17*cs,2*cs,'#a1acad');rect(cx+3*cs,yy+12-6*cs,15*cs,4*cs,'#37424a');
+      rect(cx+3*cs,yy+12,4*cs,4*cs,'#10151b');rect(cx+14*cs,yy+12,4*cs,4*cs,'#10151b');ore(cx+10*cs,yy+12-12*cs,'#c2ae80','#9d8052',.9);
     } else {
       for(let i=0;i<12;i++){
         const xx=rand(0,W),mid=y+Math.sin(xx/W*8+phase)*V*.07+Math.sin(xx/W*21+phase)*V*.018;
-        crystals(xx,mid+V*.12,kind==='deep'?'#4e8f9b':'#2a8189',kind==='deep'?'#a6e3db':'#7fcfbc',rand(.6,1.6));
+        crystals(xx,mid+V*.12,kind==='deep'?'#4e8f9b':'#2a8189',kind==='deep'?'#a6e3db':'#7fcfbc',rand(1.1,2.1));
       }
       if(kind==='water'){
         // A stepped waterfall feeds the flooded side chamber.
@@ -284,17 +378,18 @@
       }
     }
     // Side-wall details remain visible beside the portfolio panels.
-    for (const fraction of [.085,.91]) {
+    for (const fraction of [.105,.89]) {
       const x=W*fraction, midY=y+Math.sin(x/W*8+phase)*V*.07+Math.sin(x/W*21+phase)*V*.018;
       const ceiling=midY-V*(kind==='deep'?.13:.19), floor=midY+V*(kind==='deep'?.13:.19)-6;
-      const s=W<180?1:1.35;
+      const s=W<180?1.35:2.05;
       if(kind==='mine'){
         web(x-6*s,ceiling+11,s*.85);
-        chest(x-3*s,y+V*.065+10,s);
-        if(fraction>.5)skeleton(x-9*s,y+V*.065+10,s,true,1);
+        chest(x-13*s,y+V*.065+10,s);
+        if(fraction>.5)skeleton(x+1*s,y+V*.065+10,s,true,1);else wanderer(x+4*s,y+V*.065+10,s);
       } else {
-        skeleton(x-4*s,floor,s,fraction>.5,kind==='deep');
-        bonePile(x+8*s,floor,s*.7);
+        skeleton(x-8*s,floor,s,fraction>.5,kind==='deep');
+        if(fraction<.5)spider(x+8*s,floor,s*.9);else slime(x-21*s,floor,s*.95);
+        bonePile(x+5*s,floor,s*.7);
         mushroom(x-11*s,floor,s*.75,kind==='deep'?'#7b71aa':'#497d91');
         mushroom(x-17*s,floor,s*.5,'#709ba5');
         web(x-5*s,ceiling+9,s*.75);
@@ -305,9 +400,9 @@
       glints.push({x:x+6*s,y:floor+13*s,phase:fraction*5+phase,s});
     }
     g.restore();
-    for(const fraction of [.085,.91]){
+    for(const fraction of [.105,.89]){
       const x=W*fraction, midY=y+Math.sin(x/W*8+phase)*V*.07+Math.sin(x/W*21+phase)*V*.018;
-      const floor=midY+V*(kind==='deep'?.13:.19)-6, s=W<180?1:1.3;
+      const floor=midY+V*(kind==='deep'?.13:.19)-6, s=W<180?1.2:1.9;
       diamondVein(x-9*s,floor+11*s,s);diamondVein(x+7*s,floor+17*s,s*.75);
     }
   }
@@ -338,10 +433,10 @@
     band(shale+V*.32,9,'#40494a',2.2);
     band(deep,13,'#373a41',.5);
     band(bottom,10,'#22252d',4.5);
-    textures(surface+22,shale-12,['#785437','#68482f','#926740','#5a402b','#a47447'],8,.83);
-    textures(shale+12,deep-14,['#555d5c','#464f50','#646a65','#3b4446','#747870'],9,.77);
-    textures(deep+13,bottom-10,['#373b44','#41424a','#2d333c','#44434e','#34383f'],8,.87);
-    textures(bottom+14,H,['#242831','#373a43','#171b24','#42434b','#2c3039'],7,.96);
+    textures(surface+22,shale-12,['#785437','#68482f','#926740','#5a402b','#a47447'],12,.98);
+    textures(shale+12,deep-14,['#555d5c','#464f50','#646a65','#3b4446','#747870'],13,.96);
+    textures(deep+13,bottom-10,['#373b44','#41424a','#2d333c','#44434e','#34383f'],12,.98);
+    textures(bottom+14,H,['#242831','#373a43','#171b24','#42434b','#2c3039'],11,.98);
     // Scattered pebbles, roots, ore clusters and faults.
     for(let i=0;i<W*.52;i++){
       const x=rand(0,W),y=rand(surface+24,shale-6);
@@ -360,6 +455,25 @@
       rect(x,y,rand(2,6),2,pick(['#9b7955','#b4976d','#4c382d','#5b4535']));
       if(i%17===0){rect(x,y,10,2,'#b8a081');for(let k=0;k<4;k++)rect(x+k*2,y-3,1,7,'#b8a081');}
     }
+    // Rich veins, explicitly sized enough to read from a scrolling viewport.
+    for(const [f,d,colors] of [
+      [.11,1.53,['#a37550','#e6b68a']],[.84,1.54,['#719758','#c3d592']],
+      [.14,1.77,['#a4a79b','#f5e3b0']],[.88,2.37,['#b6973d','#ffe17c']],
+      [.13,2.50,['#4d7cbb','#9ac9ff']],[.82,3.23,['#b34946','#f49c79']],
+      [.12,3.10,['#27a8a3','#a5fae0']],[.87,3.95,['#8061ab','#d9b1f7']],
+      [.15,4.36,['#bf5946','#ffb775']],[.84,4.53,['#4eafb2','#d6ffee']]
+    ]){
+      const x=W*f, yy=V*d, u=W<180?.85:1.25;
+      oreBlock(x,yy,u,colors);oreBlock(x+10*u,yy+10*u,u,colors);oreBlock(x-10*u,yy+10*u,u,colors);
+    }
+    // Distinct mine entrances and shafts lead down to the flooded and lava caves.
+    pocket(W*.15,V*1.37,W<180?.8:1.24,1);
+    pocket(W*.84,V*2.43,W<180?.8:1.2,0);
+    pocket(W*.12,V*3.20,W<180?.8:1.1,0);
+    shaft(W*.04,V*1.42,V*2.05,1,22);
+    shaft(W*.85,V*2.14,V*2.86,-1,23);
+    shaft(W*.06,V*2.90,V*3.66,1,21);
+    shaft(W*.88,V*3.76,V*4.27,-1,20);
     cave(V*2.04,1.4,'mine');cave(V*2.83,4.4,'water');cave(V*3.65,2.2,'deep');cave(V*4.25,5.1,'deep');
     // Solid bottom cap with fractured blocks, magma hairlines and embedded minerals.
     for(let i=0;i<W*.55;i++){
